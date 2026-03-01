@@ -1,0 +1,42 @@
+package com.hagen10.db;
+
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
+import jakarta.persistence.*;
+
+
+/**
+ * Example JPA entity defined as a Panache Entity.
+ * An ID field of Long type is provided, if you want to define your own ID field extends <code>PanacheEntityBase</code> instead.
+ *
+ * This uses the active record pattern, you can also use the repository pattern instead:
+ * {@see https://quarkus.io/guides/hibernate-orm-panache#solution-2-using-the-repository-pattern}.
+ *
+ * Usage:
+ *
+ * {@code
+ *     public void doSomething() {
+ *         MyEntity entity1 = new MyEntity();
+ *         entity1.field = "field-1";
+ *         entity1.persist();
+ *
+ *         List<MyEntity> entities = MyEntity.listAll();
+ *     }
+ * }
+ */
+@Entity
+@Table(name = "aktør", schema = "dbo", catalog = "ODA")
+public class Person extends PanacheEntityBase {
+
+    @Id
+    @Column(name = "id")
+    public Integer id;
+
+    @Column(name = "typeid")
+    public Integer typeId;
+
+    @Column(name = "fornavn", length = 100)
+    public String firstName;
+
+    @Column(name = "efternavn", length = 100)
+    public String lastName;
+}
