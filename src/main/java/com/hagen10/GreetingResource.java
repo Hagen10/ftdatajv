@@ -13,7 +13,7 @@ import jakarta.ws.rs.core.MediaType;
 @Path("/hello")
 public class GreetingResource {
 
-    public PersonService personService = new PersonService();
+    private PersonService personService = new PersonService();
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
